@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="one_euro">Un euro equivale a</string>
+    <string name="rates_date">Tipos de referencia: %1$s</string>
+    <string name="refresh">Actualizar</string>
+    <string name="load_failed">No se pudieron cargar los tipos. Comprueba la conexión e inténtalo de nuevo.</string>
+</resources>

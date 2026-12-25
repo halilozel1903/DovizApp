@@ -1,91 +1,53 @@
 # DovizApp
 
+[![CI](https://github.com/halilozel1903/DovizApp/actions/workflows/ci.yml/badge.svg)](https://github.com/halilozel1903/DovizApp/actions/workflows/ci.yml)
+![Java 17](https://img.shields.io/badge/Java-17-E76F00)
+![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
+
 [Türkçe](README.tr.md) · [Español](README.es.md)
 
-DovizApp is an Android app that shows the latest foreign-exchange rates on a single screen. It does not convert an amount you type. When you tap **Kurları göster**, it downloads the current rates and fills the list. Refreshing the rates needs a network connection.
+An Android app in Java that shows what one euro buys today in US dollars, British pounds, Canadian dollars, Kuwaiti dinars and Turkish lira.
 
-The figures come from the [Fixer](https://fixer.io/) latest-rates endpoint. That feed uses the euro as its base currency, so each value is the amount of that currency equal to **1 EUR**.
+| Today's rates | Dark theme | In Turkish | Offline: the last rates stay |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/rates.png" width="220" alt="Today's rates"> | <img src="docs/screenshots/dark.png" width="220" alt="Dark theme"> | <img src="docs/screenshots/turkish.png" width="220" alt="In Turkish"> | <img src="docs/screenshots/offline.png" width="220" alt="Offline: the last rates stay"> |
 
-## Rates
+The screenshots are taken on an emulator with the rates of that day.
 
-| Code | Currency | What the row means |
-| --- | --- | --- |
-| CAD | Canadian dollar | Canadian dollars per 1 euro |
-| GBP | British pound sterling | Pounds per 1 euro |
-| EUR | Euro | Base currency; the value is 1 |
-| KWD | Kuwaiti dinar | Dinars per 1 euro |
-| TRY | Turkish lira | Lira per 1 euro |
+## Features
 
-Until the first successful refresh, the rows show the currency code only. Afterward they look like `TRY : 17.479888`, the sample stored in the second screenshot.
+- Loads the rates when it opens and again when you tap **Refresh**
+- Shows the date of the rates, because banks publish none at weekends
+- Without a connection it says so and keeps the rates it already has
+- In English, Turkish and Spanish, with numbers and dates in the format of your language
+- Light and dark theme, with the colors of your wallpaper on Android 12 and newer
 
-## Screenshots
+## How it works
 
-Both images are already in the repository:
+The rates come from [Frankfurter](https://frankfurter.dev), a free and open source service that collects the reference rates of central banks. It needs no key, so the app runs right after cloning.
 
-<img src="app/src/main/res/drawable/screen_1.png" width="200" alt="DovizApp before the rates load" /> <img src="app/src/main/res/drawable/screen_2.png" width="200" alt="DovizApp after the rates load, with the euro row at 1" />
+| File | What it does |
+| --- | --- |
+| [`RateService`](app/src/main/java/com/halil/ozel/dovizapp/RateService.java) | Downloads the rates over HTTPS and reads the JSON |
+| [`RatesViewModel`](app/src/main/java/com/halil/ozel/dovizapp/RatesViewModel.java) | Calls the service on a background thread and keeps the result when the screen is rotated |
+| [`MainActivity`](app/src/main/java/com/halil/ozel/dovizapp/MainActivity.java) | Shows the state of the view model |
 
-`screen_1.png` is the screen before a refresh. `screen_2.png` is the same screen after the rates load, including `EUR : 1`. Those captures still show the older button label **GÖSTER**, and the first image still has a **USD** placeholder on the third row. The current screen labels that row **EUR** and the button **Kurları göster**.
+Reference rates are for information. A bank or an exchange office will offer you a different one.
 
-## Build requirements
+## Run it
 
-Build with the toolchain already on `master`:
-
-- Android Gradle Plugin **9.4.1**
-- Gradle **9.8.1**, pinned by the wrapper
-- `compileSdk` **37** and `targetSdk` **37**
-- `minSdk` **24**
-- JDK **17** or newer (verified with JDK 21)
-- Android Studio Rabbit 1 (2026.2.1) or newer
-- Android SDK Platform 37 and Android SDK Build-Tools 36.0.0 or newer
-
-## Build
-
-From the project root, the wrapper selects Gradle 9.8.1:
+Open the project in a current Android Studio and run the `app` configuration, or build it from the command line with JDK 21:
 
 ```bash
-./gradlew assembleDebug
-```
-
-The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
-
-To install that build on a connected device or a running emulator (API 24 or higher):
-
-```bash
+git clone https://github.com/halilozel1903/DovizApp.git
+cd DovizApp
 ./gradlew installDebug
 ```
 
-On Windows, run `gradlew.bat` instead of `./gradlew`. You can also open the project in Android Studio and run the `app` configuration.
-
 ## Support
 
-If this project is useful, you can buy the author a coffee:
-
-[![Buy Me A Coffee](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://www.buymeacoffee.com/halilozel1903)
+If this project helped you, you can [buy me a coffee](https://www.buymeacoffee.com/halilozel1903).
 
 ## License
 
-DovizApp is released under the MIT License. Copyright (c) 2022 Halil OZEL.
-
-```
-MIT License
-
-Copyright (c) 2022 Halil OZEL
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
+MIT, see [LICENSE](LICENSE).

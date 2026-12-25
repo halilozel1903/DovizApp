@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="one_euro">Bir euro karşılığı</string>
+    <string name="rates_date">Referans kurlar: %1$s</string>
+    <string name="refresh">Yenile</string>
+    <string name="load_failed">Kurlar yüklenemedi. Bağlantını kontrol edip tekrar dene.</string>
+</resources>

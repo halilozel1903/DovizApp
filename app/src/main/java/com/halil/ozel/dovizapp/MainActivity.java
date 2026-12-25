@@ -1,150 +1,78 @@
 package com.halil.ozel.dovizapp;
 
-import android.annotation.SuppressLint;
-import android.os.AsyncTask;
-
-import androidx.appcompat.app.AppCompatActivity;
-
 import android.os.Bundle;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import org.json.JSONObject;
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.lifecycle.ViewModelProvider;
 
-import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.net.HttpURLConnection;
-import java.net.URL;
+import java.text.NumberFormat;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.FormatStyle;
+import java.util.Comparator;
+import java.util.Currency;
+import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
-
-    TextView tryTextView, cadTextView, eurTextView, gbpTextView, kwdTextView;
+    private LinearLayout ratesView;
+    private TextView dateView;
+    private View errorView;
+    private View progressView;
+    private View refreshButton;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        EdgeToEdge.enable(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.root), (view, insets) -> {
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+            return WindowInsetsCompat.CONSUMED;
+        });
 
-        tryTextView = findViewById(R.id.tryTxt);
-        cadTextView = findViewById(R.id.cadTxt);
-        eurTextView = findViewById(R.id.eurTxt);
-        gbpTextView = findViewById(R.id.gbpTxt);
-        kwdTextView = findViewById(R.id.kwdTxt);
+        ratesView = findViewById(R.id.rates);
+        dateView = findViewById(R.id.date);
+        errorView = findViewById(R.id.error);
+        progressView = findViewById(R.id.progress);
+        refreshButton = findViewById(R.id.refresh);
+
+        RatesViewModel viewModel = new ViewModelProvider(this).get(RatesViewModel.class);
+        refreshButton.setOnClickListener(button -> viewModel.refresh());
+        viewModel.getState().observe(this, this::show);
     }
 
-
-    public void verileriGetir(View view) {
-
-        DownloadData downloadData = new DownloadData();
-
-        try {
-
-            // URL the exchange rates are loaded from.
-            String url = "http://data.fixer.io/api/latest?access_key=7bfc13a3771f6828fa015c76be8fa59d&format=1";
-
-            downloadData.execute(url); // Fetch the data at this URL.
-
-        } catch (Exception ignored) {
-
-        }
+    private void show(RatesViewModel.State state) {
+        progressView.setVisibility(state.loading() ? View.VISIBLE : View.INVISIBLE);
+        errorView.setVisibility(state.failed() ? View.VISIBLE : View.GONE);
+        refreshButton.setEnabled(!state.loading());
+        showRates(state.rates());
     }
 
-    /* AsyncTask can update the UI. Its callbacks publish the result of background
-    work on the UI thread. It is intended for short operations.
-    */
-
-    @SuppressLint("StaticFieldLeak")
-    public class DownloadData extends AsyncTask<String, Void, String> {
-
-        /*
-        doInBackground runs work that must not block the UI.
-        Return a value here to pass it to onPostExecute.
-         */
-
-        @Override
-        protected String doInBackground(String... strings) {
-
-            StringBuilder result = new StringBuilder(); // Holds the downloaded text.
-            URL url;
-            HttpURLConnection httpURLConnection;
-
-            try {
-
-                /*
-                 Java I/O uses streams. A stream is a sequence of data.
-                 Streams can read from many sources, such as disk, a database, or the console.
-                 */
-
-                url = new URL(strings[0]); // Use the first URL argument.
-                httpURLConnection = (HttpURLConnection) url.openConnection();
-                InputStream inputStream = httpURLConnection.getInputStream();
-                InputStreamReader inputStreamReader = new InputStreamReader(inputStream);
-
-                // InputStream: the program reads data from an external source.
-
-
-                // OutputStream: the program writes data to an external source.
-
-                int data = inputStreamReader.read();
-
-                while (data > 0) {
-
-                    char character = (char) data;
-                    result.append(character); // Append each character to the result.
-
-                    data = inputStreamReader.read();
-
-
-                }
-
-                return result.toString(); // Return the text when the read succeeds.
-
-            } catch (Exception e) {
-
-                return null; // Return nothing when the read fails.
-
-            }
-
-
+    private void showRates(List<ExchangeRate> rates) {
+        ratesView.removeAllViews();
+        NumberFormat format = NumberFormat.getNumberInstance();
+        format.setMinimumFractionDigits(4);
+        format.setMaximumFractionDigits(4);
+        for (ExchangeRate rate : rates) {
+            View row = LayoutInflater.from(this).inflate(R.layout.item_rate, ratesView, false);
+            ((TextView) row.findViewById(R.id.code)).setText(rate.currency());
+            ((TextView) row.findViewById(R.id.name)).setText(Currency.getInstance(rate.currency()).getDisplayName());
+            ((TextView) row.findViewById(R.id.value)).setText(format.format(rate.value()));
+            ratesView.addView(row);
         }
+        rates.stream().map(ExchangeRate::date).max(Comparator.naturalOrder()).ifPresent(this::showDate);
+    }
 
-
-        /*
-        onPostExecute receives the value returned by doInBackground on the main thread.
-        It can update the UI.
-         */
-
-        @Override
-        protected void onPostExecute(String s) {
-            super.onPostExecute(s);
-
-            // System.out.println("Received data: " + s);
-
-            try {
-
-                JSONObject jsonObject = new JSONObject(s);
-                String rates = jsonObject.getString("rates");
-
-
-                JSONObject jsonObject1 = new JSONObject(rates);
-                String TRY = jsonObject1.getString("TRY");
-                String eur = jsonObject1.getString("EUR");
-                String CAD = jsonObject1.getString("CAD");
-                String KWD = jsonObject1.getString("KWD");
-                String GBP = jsonObject1.getString("GBP");
-
-
-                tryTextView.setText(getString(R.string.rate_try, TRY));
-                eurTextView.setText(getString(R.string.rate_eur, eur));
-                cadTextView.setText(getString(R.string.rate_cad, CAD));
-                kwdTextView.setText(getString(R.string.rate_kwd, KWD));
-                gbpTextView.setText(getString(R.string.rate_gbp, GBP));
-
-
-            } catch (Exception ignored) {
-
-            }
-
-        }
+    private void showDate(LocalDate date) {
+        dateView.setText(getString(R.string.rates_date, date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG))));
     }
 }
