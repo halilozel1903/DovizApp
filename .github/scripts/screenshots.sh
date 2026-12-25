@@ -2,7 +2,7 @@
 source "$(dirname "$0")/lib.sh"
 
 launch
-sleep 6
+sleep 10
 shot rates "Turkish Lira"
 
 adb shell cmd uimode night yes
@@ -12,7 +12,7 @@ adb shell cmd uimode night no
 
 adb shell cmd locale set-app-locales "$PKG" --locales tr
 sleep 5
-shot turkish "Türk Lirası"
+shot turkish "Türk lirası"
 
 adb shell cmd connectivity airplane-mode enable
 sleep 3
