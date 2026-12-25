@@ -8,7 +8,9 @@
 
 An Android app in Java that shows what one euro buys today in US dollars, British pounds, Canadian dollars, Kuwaiti dinars and Turkish lira.
 
-<!-- shots -->
+| Today's rates | Dark theme | In Turkish | Offline: the last rates stay |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/rates.png" width="220" alt="Today's rates"> | <img src="docs/screenshots/dark.png" width="220" alt="Dark theme"> | <img src="docs/screenshots/turkish.png" width="220" alt="In Turkish"> | <img src="docs/screenshots/offline.png" width="220" alt="Offline: the last rates stay"> |
 
 The screenshots are taken on an emulator with the rates of that day.
 

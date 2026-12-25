@@ -8,7 +8,9 @@
 
 Bir euronun bugün kaç ABD doları, İngiliz sterlini, Kanada doları, Kuveyt dinarı ve Türk lirası ettiğini gösteren, Java ile yazılmış bir Android uygulaması.
 
-<!-- shots -->
+| Bugünün kurları | Koyu tema | Türkçe | Çevrimdışı: son kurlar kalır |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/rates.png" width="220" alt="Bugünün kurları"> | <img src="docs/screenshots/dark.png" width="220" alt="Koyu tema"> | <img src="docs/screenshots/turkish.png" width="220" alt="Türkçe"> | <img src="docs/screenshots/offline.png" width="220" alt="Çevrimdışı: son kurlar kalır"> |
 
 Ekran görüntüleri bir emülatörde, o günün kurlarıyla alındı.
 

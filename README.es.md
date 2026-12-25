@@ -8,7 +8,9 @@
 
 Una aplicación Android en Java que muestra a cuántos dólares estadounidenses, libras esterlinas, dólares canadienses, dinares kuwaitíes y liras turcas equivale hoy un euro.
 
-<!-- shots -->
+| Tipos de hoy | Tema oscuro | En turco | Sin conexión: quedan los últimos tipos |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/rates.png" width="220" alt="Tipos de hoy"> | <img src="docs/screenshots/dark.png" width="220" alt="Tema oscuro"> | <img src="docs/screenshots/turkish.png" width="220" alt="En turco"> | <img src="docs/screenshots/offline.png" width="220" alt="Sin conexión: quedan los últimos tipos"> |
 
 Las capturas se hicieron en un emulador con los tipos de ese día.
 
